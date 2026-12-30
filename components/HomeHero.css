@@ -1,0 +1,756 @@
+
+/* =====================================
+   DD PUBLIC SCHOOL - HOME HERO
+===================================== */
+
+.dd-hero {
+  --hero-green: #08783e;
+  --hero-dark: #103b24;
+  --hero-lime: #c4dc38;
+  --hero-white: #ffffff;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 620px;
+  height: min(760px, 85vh);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+  background: var(--hero-dark);
+}
+
+.dd-hero,
+.dd-hero *,
+.dd-hero *::before,
+.dd-hero *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   FULL WIDTH BACKGROUND IMAGE
+===================================== */
+
+.dd-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.dd-hero-background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* =====================================
+   LIGHT GREEN IMAGE OVERLAY
+===================================== */
+
+.dd-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(5, 55, 30, 0.58) 0%,
+    rgba(8, 65, 35, 0.42) 32%,
+    rgba(12, 75, 40, 0.22) 60%,
+    rgba(10, 55, 30, 0.08) 100%
+  );
+}
+
+.dd-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  opacity: 0.08;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.3) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.3) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.dd-hero-container {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+  padding: 45px 6% 90px;
+}
+
+.dd-hero-content {
+  width: 65%;
+  max-width: 850px;
+  color: var(--hero-white);
+}
+
+/* =====================================
+   EYEBROW
+===================================== */
+
+.dd-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 17px;
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(196, 220, 56, 0.5);
+  border-radius: 50px;
+
+  background: rgba(196, 220, 56, 0.12);
+  backdrop-filter: blur(8px);
+
+  color: var(--hero-lime);
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+}
+
+.dd-hero-eyebrow span {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--hero-lime);
+
+  box-shadow: 0 0 12px var(--hero-lime);
+}
+
+/* =====================================
+   MAIN HEADING
+===================================== */
+
+.dd-hero-content h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(44px, 5.3vw, 82px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+
+  text-shadow: 0 3px 20px rgba(0,0,0,0.2);
+}
+
+.dd-hero-content h1 em {
+  color: var(--hero-lime);
+  font-style: normal;
+}
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.dd-hero-description {
+  max-width: 580px;
+
+  margin: 22px 0 0;
+
+  color: rgba(255,255,255,0.94);
+
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.dd-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 28px;
+}
+
+.dd-hero-primary,
+.dd-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 52px;
+  padding: 13px 23px;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dd-hero-primary {
+  background: var(--hero-lime);
+  color: var(--hero-dark);
+  border: 2px solid var(--hero-lime);
+
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+.dd-hero-primary:hover {
+  background: #e0ef78;
+  border-color: #e0ef78;
+  transform: translateY(-3px);
+}
+
+.dd-hero-secondary {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+
+  border: 1px solid rgba(255,255,255,0.65);
+  backdrop-filter: blur(10px);
+}
+
+.dd-hero-secondary:hover {
+  background: rgba(255,255,255,0.23);
+  transform: translateY(-3px);
+}
+
+.dd-hero-secondary span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================
+   HIGHLIGHTS
+===================================== */
+
+.dd-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 30px;
+}
+
+.dd-hero-highlights > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 12px;
+
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dd-hero-highlights svg {
+  color: var(--hero-lime);
+  flex-shrink: 0;
+}
+
+/* =====================================
+   3D VISUAL
+===================================== */
+
+.dd-hero-visual {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+
+  width: 340px;
+  height: 340px;
+
+  z-index: 2;
+  pointer-events: none;
+
+  transform: translateY(-55%);
+}
+
+.dd-hero-orbit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+
+  border: 1px solid rgba(196,220,56,0.35);
+  border-radius: 50%;
+}
+
+.dd-orbit-one {
+  width: 100%;
+  height: 100%;
+}
+
+.dd-orbit-two {
+  width: 80%;
+  height: 80%;
+}
+
+.dd-orbit-three {
+  width: 60%;
+  height: 60%;
+}
+
+.dd-hero-3d-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 175px;
+  height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 28px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.3),
+    rgba(196,220,56,0.15)
+  );
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.25),
+    inset 0 1px 1px rgba(255,255,255,0.4);
+
+  transform: translate(-50%, -50%) rotate(-8deg);
+
+  animation: ddHeroFloat 5s ease-in-out infinite;
+}
+
+.dd-hero-book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--hero-lime);
+}
+
+.dd-hero-book span {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dd-hero-float {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 17px;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+
+  color: var(--hero-lime);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.dd-float-one {
+  top: 10px;
+  left: 30px;
+}
+
+.dd-float-two {
+  top: 75px;
+  right: 0;
+}
+
+.dd-float-three {
+  bottom: 10px;
+  left: 45px;
+}
+
+.dd-hero-mini-label {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: max-content;
+  padding: 8px 14px;
+
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.3);
+
+  background: rgba(10,50,25,0.75);
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  transform: translateX(-50%);
+}
+
+.dd-mini-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hero-lime);
+}
+
+@keyframes ddHeroFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-8deg);
+  }
+
+  50% {
+    transform: translate(-50%, -56%) rotate(-4deg);
+  }
+}
+
+/* =====================================
+   BOTTOM BAR
+===================================== */
+
+.dd-hero-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  z-index: 4;
+
+  background: rgba(12, 56, 29, 0.9);
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.dd-hero-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 13px 6%;
+
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+/* =====================================
+   LAPTOP
+===================================== */
+
+@media (max-width: 1200px) {
+  .dd-hero {
+    min-height: 560px;
+    height: 70vh;
+  }
+
+  .dd-hero-visual {
+    width: 260px;
+    height: 260px;
+    right: 3%;
+  }
+
+  .dd-hero-3d-card {
+    width: 140px;
+    height: 155px;
+  }
+
+  .dd-hero-book svg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .dd-hero-float {
+    width: 45px;
+    height: 45px;
+  }
+
+  .dd-hero-highlights {
+    gap: 8px;
+  }
+
+  .dd-hero-highlights > div {
+    font-size: 11px;
+    padding: 8px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1024px) {
+  .dd-hero {
+    min-height: 500px;
+    height: auto;
+  }
+
+  .dd-hero-container {
+    padding: 45px 5% 85px;
+  }
+
+  .dd-hero-content {
+    width: 75%;
+  }
+
+  .dd-hero-visual {
+    width: 180px;
+    height: 180px;
+    right: 2%;
+  }
+
+  .dd-hero-3d-card {
+    width: 105px;
+    height: 120px;
+    border-radius: 18px;
+  }
+
+  .dd-hero-book svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dd-hero-book span {
+    font-size: 8px;
+  }
+
+  .dd-hero-float,
+  .dd-hero-mini-label {
+    display: none;
+  }
+}
+
+/* =====================================
+   MOBILE - FULL WIDTH
+===================================== */
+
+@media (max-width: 768px) {
+  .dd-hero {
+    width: 100%;
+    max-width: none;
+
+    min-height: 440px;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  .dd-hero-video {
+    width: 100%;
+    height: 100%;
+  }
+
+  .dd-hero-background-image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* LIGHTER MOBILE GREEN OVERLAY */
+  .dd-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 55, 30, 0.62) 0%,
+      rgba(8, 65, 35, 0.45) 55%,
+      rgba(10, 55, 30, 0.25) 100%
+    );
+  }
+
+  .dd-hero-visual {
+    display: none;
+  }
+
+  .dd-hero-container {
+    width: 100%;
+    max-width: none;
+
+    padding: 30px 18px 65px;
+  }
+
+  .dd-hero-content {
+    width: 100%;
+    max-width: none;
+  }
+
+  .dd-hero-eyebrow {
+    padding: 7px 11px;
+    margin-bottom: 14px;
+
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  .dd-hero-content h1 {
+    font-size: clamp(34px, 8vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+
+  .dd-hero-description {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .dd-hero-actions {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .dd-hero-primary,
+  .dd-hero-secondary {
+    min-height: 44px;
+    padding: 10px 15px;
+
+    font-size: 13px;
+    gap: 7px;
+    border-radius: 8px;
+  }
+
+  .dd-hero-highlights {
+    margin-top: 20px;
+    gap: 7px;
+  }
+
+  .dd-hero-highlights > div {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .dd-hero-highlights svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dd-hero-bottom-inner {
+    justify-content: center;
+    padding: 9px 12px;
+
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+
+  .dd-hero-bottom-inner span:last-child {
+    display: none;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .dd-hero {
+    min-height: 420px;
+  }
+
+  .dd-hero-container {
+    padding: 25px 15px 55px;
+  }
+
+  .dd-hero-content h1 {
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+
+  .dd-hero-description {
+    font-size: 14px;
+  }
+
+  .dd-hero-actions {
+    gap: 9px;
+  }
+
+  .dd-hero-primary,
+  .dd-hero-secondary {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .dd-hero-highlights {
+    gap: 6px;
+  }
+
+  .dd-hero-highlights > div {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+.dd-hero a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-hero-3d-card {
+    animation: none;
+  }
+
+  .dd-hero a {
+    transition: none;
+  }
+}
