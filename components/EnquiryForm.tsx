@@ -3,9 +3,6 @@
 
 import { useState, type FormEvent } from "react";
 
-const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbyOEo9HQN8K76nRAGozEykL_cgtYeBZqknnstmY9kZzKaz8GBBXudX-FF2AEBgHs7DR/exec";
-
 const classes = [
   "Nursery",
   "LKG",
@@ -16,6 +13,8 @@ const classes = [
 export default function EnquiryForm() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
+  const [success, setSuccess] = useState(false);
+
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -24,18 +23,10 @@ export default function EnquiryForm() {
     message: "",
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("");
+    setSuccess(false);
 
     if (!/^[6-9]\d{9}$/.test(form.phone.trim())) {
       setStatus("Please enter a valid 10-digit mobile number.");
@@ -45,21 +36,23 @@ export default function EnquiryForm() {
     setLoading(true);
 
     try {
-      const data = new URLSearchParams();
-      data.append("name", form.name);
-      data.append("phone", form.phone);
-      data.append("email", form.email);
-      data.append("className", form.className);
-      data.append("message", form.message);
-
-      await fetch(GOOGLE_SCRIPT_URL, {
+      const response = await fetch("/api/enquiry", {
         method: "POST",
-        mode: "no-cors",
-        body: data,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
       });
 
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Unable to submit enquiry.");
+      }
+
+      setSuccess(true);
       setStatus(
-        "Thank you! Your enquiry has been submitted. Our school team will contact you soon."
+        "Thank you! Your enquiry has been submitted successfully. Our school team will contact you soon."
       );
 
       setForm({
@@ -69,9 +62,12 @@ export default function EnquiryForm() {
         className: "",
         message: "",
       });
-    } catch {
+    } catch (error) {
+      setSuccess(false);
       setStatus(
-        "Unable to submit your enquiry. Please try again or contact the school directly."
+        error instanceof Error
+          ? error.message
+          : "Unable to submit enquiry. Please try again."
       );
     } finally {
       setLoading(false);
@@ -88,7 +84,9 @@ export default function EnquiryForm() {
             type="text"
             placeholder="Your full name"
             value={form.name}
-            onChange={handleChange}
+            onChange={(e) =>
+              setForm({ ...form, name: e.target.value })
+            }
             required
           />
         </label>
@@ -102,7 +100,12 @@ export default function EnquiryForm() {
             maxLength={10}
             placeholder="10-digit mobile number"
             value={form.phone}
-            onChange={handleChange}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+              })
+            }
             required
           />
         </label>
@@ -114,7 +117,9 @@ export default function EnquiryForm() {
             type="email"
             placeholder="you@example.com"
             value={form.email}
-            onChange={handleChange}
+            onChange={(e) =>
+              setForm({ ...form, email: e.target.value })
+            }
           />
         </label>
 
@@ -123,7 +128,9 @@ export default function EnquiryForm() {
           <select
             name="className"
             value={form.className}
-            onChange={handleChange}
+            onChange={(e) =>
+              setForm({ ...form, className: e.target.value })
+            }
             required
           >
             <option value="" disabled>
@@ -146,7 +153,9 @@ export default function EnquiryForm() {
           rows={4}
           placeholder="Tell us how we can help"
           value={form.message}
-          onChange={handleChange}
+          onChange={(e) =>
+            setForm({ ...form, message: e.target.value })
+          }
         />
       </label>
 
@@ -161,7 +170,7 @@ export default function EnquiryForm() {
 
       {status && (
         <p
-          className="form-success"
+          className={success ? "form-success" : "form-error"}
           role="status"
           aria-live="polite"
         >
