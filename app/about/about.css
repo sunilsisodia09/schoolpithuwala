@@ -1,28 +1,35 @@
 
-/* =========================================
-   DDPS ABOUT PAGE
-========================================= */
+/* ==========================================
+   DDPS ABOUT PAGE - GLOBAL
+========================================== */
 
 .ddps-about-page {
-  --about-green: #477a35;
-  --about-light: #a8d98b;
-  --about-dark: #102019;
-  --about-text: #526057;
-  --about-bg: #f5f8f2;
-
   width: 100%;
   overflow: hidden;
   background: #ffffff;
-  color: var(--about-dark);
+  color: #193b29;
+}
+
+.ddps-about-page .container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .ddps-about-page .section-pad {
-  padding: 90px 0;
+  padding-top: 90px;
+  padding-bottom: 90px;
 }
 
-/* =========================================
+.ddps-about-page a {
+  text-decoration: none;
+}
+
+/* ==========================================
    INTRODUCTION
-========================================= */
+========================================== */
 
 .ddps-about-intro {
   background: #ffffff;
@@ -30,19 +37,19 @@
 
 .ddps-about-intro-grid {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: 75px;
 }
 
 .ddps-about-intro-content {
-  max-width: 650px;
+  min-width: 0;
 }
 
 .ddps-about-intro-content > p {
-  margin: 18px 0;
-  color: var(--about-text);
-  font-size: 15px;
+  margin: 17px 0 0;
+  color: #66746a;
+  font-size: 14px;
   line-height: 1.95;
 }
 
@@ -58,100 +65,78 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-
-  padding: 15px 22px;
-
+  gap: 10px;
+  padding: 14px 22px;
   border-radius: 5px;
-  background: var(--about-green);
+  background: #287b45;
   color: #ffffff;
-
-  font-size: 14px;
-  font-weight: 750;
-  text-decoration: none;
-
-  transition: .3s ease;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.3s ease;
 }
 
 .ddps-about-primary-btn:hover {
-  background: var(--about-dark);
+  background: #174b2b;
   transform: translateY(-3px);
 }
 
 .ddps-about-text-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-
-  color: var(--about-dark);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition: .3s ease;
+  gap: 8px;
+  color: #287b45;
+  font-size: 13px;
+  font-weight: 750;
+  transition: gap 0.3s ease;
 }
 
 .ddps-about-text-link:hover {
-  color: var(--about-green);
-  gap: 14px;
+  gap: 13px;
 }
 
-/* =========================================
-   ABOUT VISUAL
-========================================= */
+/* ==========================================
+   INTRODUCTION VISUAL
+========================================== */
 
 .ddps-about-visual {
   position: relative;
-  min-height: 420px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-width: 0;
+  padding: 15px 15px 35px 30px;
 }
 
 .ddps-about-image-frame {
   position: relative;
-  z-index: 1;
-
   width: 100%;
-  max-width: 490px;
-  height: 360px;
-
-  padding: 15px;
-
-  border-radius: 18px;
-  background: #edf5e8;
-
-  box-shadow: 0 20px 55px rgba(32, 65, 35, .12);
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #eaf3e8, #d5e8d5);
+  box-shadow: 0 20px 50px rgba(22, 64, 37, 0.12);
 }
 
 .ddps-about-image-placeholder {
-  width: 100%;
-  height: 100%;
-
   display: flex;
+  min-height: 420px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-
-  border: 1px solid #d5e8ca;
-  border-radius: 12px;
-
+  gap: 15px;
+  color: #287b45;
   background:
-    radial-gradient(circle at 50% 40%, #ffffff, #e8f2e1);
-
-  color: var(--about-green);
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,.8), transparent 30%),
+    linear-gradient(135deg, #e6f1e3, #c9e1c9);
 }
 
 .ddps-about-image-placeholder span {
+  color: #174b2b;
   font-size: 19px;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
+  text-align: center;
 }
 
 .ddps-about-image-placeholder small {
-  color: #647c5b;
+  color: #66856b;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -159,83 +144,75 @@
 
 .ddps-about-floating-card {
   position: absolute;
-  z-index: 3;
-
-  left: -35px;
-  bottom: 25px;
-
+  left: 0;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 13px;
-
-  padding: 17px 20px;
-
-  border: 1px solid #e2eadc;
-  border-radius: 12px;
-
+  padding: 17px 23px;
+  border-radius: 9px;
   background: #ffffff;
-  box-shadow: 0 12px 35px rgba(22, 52, 26, .12);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
 }
 
 .ddps-about-floating-icon {
-  width: 46px;
-  height: 46px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 10px;
-  background: #eff7e9;
-  color: var(--about-green);
+  display: flex;
+  width: 47px;
+  height: 47px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eaf4e9;
+  color: #287b45;
 }
 
 .ddps-about-floating-card div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .ddps-about-floating-card strong {
-  color: var(--about-dark);
+  color: #193b29;
   font-size: 14px;
-  font-weight: 800;
 }
 
 .ddps-about-floating-card small {
-  color: var(--about-text);
+  color: #748078;
   font-size: 11px;
 }
 
 .ddps-about-decoration {
   position: absolute;
-  width: 100px;
-  height: 100px;
-
-  border: 1px solid rgba(71, 122, 53, .18);
+  z-index: 0;
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .ddps-about-decoration-one {
-  top: 5px;
-  right: 0;
+  top: -5px;
+  right: -5px;
+  width: 100px;
+  height: 100px;
+  border: 2px solid #cce1c9;
 }
 
 .ddps-about-decoration-two {
-  bottom: 0;
-  right: 35px;
+  bottom: 30px;
+  right: -15px;
   width: 65px;
   height: 65px;
+  background: #dcebd8;
 }
 
-/* =========================================
-   COMMITMENT STRIP
-========================================= */
+/* ==========================================
+   COMMITMENT SECTION
+========================================== */
 
 .ddps-about-commitment {
-  padding: 38px 0;
-  background: #eff6e9;
-  border-top: 1px solid #e1ecd9;
-  border-bottom: 1px solid #e1ecd9;
+  padding: 45px 0;
+  background: #174b2b;
 }
 
 .ddps-about-commitment-inner {
@@ -245,16 +222,15 @@
 }
 
 .ddps-about-commitment-icon {
-  width: 65px;
-  height: 65px;
+  display: flex;
+  width: 75px;
+  height: 75px;
   flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 13px;
-  background: #ffffff;
-  color: var(--about-green);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #d9e89c;
 }
 
 .ddps-about-commitment-content {
@@ -262,24 +238,23 @@
 }
 
 .ddps-about-commitment-content > span {
-  color: var(--about-green);
+  color: #c7dc92;
   font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1.7px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .ddps-about-commitment-content h2 {
-  margin: 5px 0;
-  color: var(--about-dark);
-  font-size: 25px;
-  font-weight: 850;
+  margin: 7px 0;
+  color: #ffffff;
+  font-size: 29px;
+  font-weight: 800;
 }
 
 .ddps-about-commitment-content p {
   max-width: 650px;
   margin: 0;
-
-  color: var(--about-text);
+  color: #d1dfd2;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -287,135 +262,149 @@
 .ddps-about-commitment-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-
-  padding: 13px 17px;
-
-  border: 1px solid var(--about-green);
+  gap: 9px;
+  padding: 14px 20px;
+  border: 1px solid rgba(255,255,255,.5);
   border-radius: 5px;
-
-  color: var(--about-green);
-  font-size: 13px;
+  color: #ffffff;
+  font-size: 12px;
   font-weight: 750;
-  text-decoration: none;
-
-  transition: .3s ease;
+  white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
 .ddps-about-commitment-link:hover {
-  background: var(--about-green);
-  color: #ffffff;
-}
-
-/* =========================================
-   VISION / MISSION / VALUES
-========================================= */
-
-.ddps-about-purpose {
   background: #ffffff;
+  color: #174b2b;
 }
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.ddps-about-purpose,
+.ddps-about-highlights {
+  background: #f5f8f3;
+}
+
+.ddps-about-purpose .section-title,
+.ddps-about-highlights .section-title {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   VISION MISSION VALUES
+========================================== */
 
 .ddps-about-purpose-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  margin-top: 50px;
+  gap: 24px;
+  margin-top: 48px;
 }
 
 .ddps-about-purpose-card {
   position: relative;
-  min-height: 300px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  padding: 32px 29px;
-
+  min-width: 0;
+  padding: 35px 30px;
   overflow: hidden;
-
-  border: 1px solid #e4eae0;
+  border: 1px solid #e3ebe0;
   border-radius: 12px;
-
   background: #ffffff;
-
-  box-shadow: 0 8px 30px rgba(21, 46, 26, .045);
-
-  transition: .35s ease;
+  box-shadow: 0 8px 28px rgba(20, 55, 34, 0.04);
+  transition: all 0.35s ease;
 }
 
 .ddps-about-purpose-card:hover {
   transform: translateY(-7px);
-  border-color: #c6dfb8;
-  box-shadow: 0 17px 38px rgba(21, 46, 26, .09);
+  border-color: #a9cba9;
+  box-shadow: 0 17px 35px rgba(20, 55, 34, 0.1);
+}
+
+.ddps-about-purpose-featured {
+  border-color: #287b45;
+  background: #174b2b;
 }
 
 .ddps-about-purpose-icon {
-  width: 57px;
-  height: 57px;
-
-  display: grid;
-  place-items: center;
-
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 25px;
+  border-radius: 10px;
+  background: #eaf4e9;
+  color: #287b45;
+}
 
-  border-radius: 12px;
-  background: #eff7e9;
-  color: var(--about-green);
+.ddps-about-purpose-featured .ddps-about-purpose-icon {
+  background: rgba(255,255,255,.13);
+  color: #d9e89c;
 }
 
 .ddps-about-card-number {
-  color: var(--about-green);
+  display: block;
+  margin-bottom: 12px;
+  color: #39834c;
   font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1.4px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ddps-about-purpose-featured .ddps-about-card-number {
+  color: #c7dc92;
 }
 
 .ddps-about-purpose-card h3 {
-  margin: 12px 0;
+  margin: 0 0 15px;
+  color: #193b29;
+  font-size: 25px;
+  font-weight: 800;
+}
 
-  color: var(--about-dark);
-  font-size: 23px;
-  font-weight: 850;
+.ddps-about-purpose-featured h3 {
+  color: #ffffff;
 }
 
 .ddps-about-purpose-card > p {
   margin: 0;
-
-  color: var(--about-text);
-  font-size: 14px;
+  color: #6b786e;
+  font-size: 13px;
   line-height: 1.9;
 }
 
-.ddps-about-purpose-featured {
-  background: #f1f7ec;
-  border-color: #d9e9d0;
+.ddps-about-purpose-featured > p {
+  color: #d2dfd3;
 }
 
 .ddps-about-card-bottom {
-  width: 100%;
-  margin-top: auto;
-  padding-top: 23px;
+  margin-top: 30px;
+  padding-top: 17px;
+  border-top: 1px solid #e8eee6;
 }
 
 .ddps-about-card-bottom span {
-  display: block;
-  padding-top: 15px;
-
-  border-top: 1px solid #e1e9dc;
-
-  color: var(--about-green);
+  color: #287b45;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: .7px;
+  letter-spacing: 0.5px;
 }
 
-/* =========================================
-   CORE VALUES
-========================================= */
+.ddps-about-purpose-featured .ddps-about-card-bottom {
+  border-color: rgba(255,255,255,.2);
+}
+
+.ddps-about-purpose-featured .ddps-about-card-bottom span {
+  color: #d9e89c;
+}
+
+/* ==========================================
+   VALUES SECTION
+========================================== */
 
 .ddps-about-values {
-  background: #f6f9f4;
+  background: #ffffff;
 }
 
 .ddps-about-values-heading {
@@ -427,29 +416,23 @@
 }
 
 .ddps-about-outline-btn {
-  flex-shrink: 0;
-
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-
-  padding: 13px 17px;
-
-  border: 1px solid #cbdcc2;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border: 1px solid #287b45;
   border-radius: 5px;
-
-  color: var(--about-green);
-  font-size: 13px;
+  color: #287b45;
+  font-size: 12px;
   font-weight: 750;
-  text-decoration: none;
-
-  transition: .3s ease;
+  white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
 .ddps-about-outline-btn:hover {
-  background: var(--about-green);
+  background: #287b45;
   color: #ffffff;
-  border-color: var(--about-green);
 }
 
 .ddps-about-values-grid {
@@ -459,79 +442,81 @@
 }
 
 .ddps-about-value-card {
-  padding: 25px 22px;
-
-  border: 1px solid #e3eadf;
+  min-width: 0;
+  padding: 25px 22px 28px;
+  border: 1px solid #e6ede3;
   border-radius: 10px;
-
   background: #ffffff;
-
-  transition: .3s ease;
+  transition: all 0.3s ease;
 }
 
 .ddps-about-value-card:hover {
   transform: translateY(-6px);
-  border-color: #c4ddb7;
-  box-shadow: 0 12px 30px rgba(30, 65, 35, .07);
+  border-color: #b4d3b1;
+  box-shadow: 0 12px 28px rgba(20, 55, 34, 0.08);
 }
 
 .ddps-about-value-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 28px;
 }
 
 .ddps-about-value-top > span {
-  color: #a0b49a;
-  font-size: 13px;
-  font-weight: 850;
+  color: #a6b6a6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .ddps-about-value-icon {
-  width: 48px;
-  height: 48px;
+  display: flex;
+  width: 49px;
+  height: 49px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #eaf4e9;
+  color: #287b45;
+  transition: all 0.3s ease;
+}
 
-  display: grid;
-  place-items: center;
-
-  border-radius: 11px;
-  background: #eff7e9;
-  color: var(--about-green);
+.ddps-about-value-card:hover .ddps-about-value-icon {
+  background: #287b45;
+  color: #ffffff;
 }
 
 .ddps-about-value-card h3 {
-  margin: 24px 0 10px;
-  color: var(--about-dark);
+  margin: 0 0 12px;
+  color: #193b29;
   font-size: 19px;
-  font-weight: 850;
+  font-weight: 800;
 }
 
 .ddps-about-value-card p {
-  min-height: 90px;
   margin: 0;
-
-  color: var(--about-text);
-  font-size: 13px;
-  line-height: 1.85;
+  color: #6c796e;
+  font-size: 12px;
+  line-height: 1.9;
 }
 
 .ddps-about-value-line {
-  width: 35px;
+  width: 40px;
   height: 3px;
-
-  margin-top: 20px;
-
+  margin-top: 24px;
   border-radius: 5px;
-  background: var(--about-light);
+  background: #287b45;
+  transition: width 0.3s ease;
 }
 
-/* =========================================
-   DDPS EXPERIENCE
-========================================= */
-
-.ddps-about-highlights {
-  background: #ffffff;
+.ddps-about-value-card:hover .ddps-about-value-line {
+  width: 75px;
 }
+
+/* ==========================================
+   SCHOOL HIGHLIGHTS
+========================================== */
 
 .ddps-about-highlights-grid {
   display: grid;
@@ -542,86 +527,74 @@
 
 .ddps-about-highlight-card {
   position: relative;
-
-  padding: 28px 23px;
-
-  border: 1px solid #e6ebe2;
-  border-radius: 10px;
-
+  min-width: 0;
+  padding: 30px 24px;
+  overflow: hidden;
+  border-radius: 11px;
   background: #ffffff;
-
-  transition: .3s ease;
+  box-shadow: 0 8px 28px rgba(20, 55, 34, 0.05);
+  transition: all 0.35s ease;
 }
 
 .ddps-about-highlight-card:hover {
-  transform: translateY(-6px);
-  background: #f7faf5;
-  border-color: #d4e5ca;
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(20, 55, 34, 0.11);
 }
 
 .ddps-about-highlight-number {
   position: absolute;
-  top: 20px;
-  right: 20px;
-
-  color: #c7d7bf;
-  font-size: 13px;
-  font-weight: 850;
+  top: 17px;
+  right: 19px;
+  color: #e7eee4;
+  font-size: 28px;
+  font-weight: 900;
 }
 
 .ddps-about-highlight-icon {
+  display: flex;
   width: 57px;
   height: 57px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 12px;
-  background: #eff7e9;
-  color: var(--about-green);
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  background: #eaf4e9;
+  color: #287b45;
 }
 
 .ddps-about-highlight-card h3 {
-  margin: 23px 0 10px;
-
-  color: var(--about-dark);
+  position: relative;
+  margin: 0 0 12px;
+  color: #193b29;
   font-size: 17px;
-  font-weight: 850;
+  font-weight: 800;
 }
 
 .ddps-about-highlight-card p {
   margin: 0;
-
-  color: var(--about-text);
-  font-size: 13px;
-  line-height: 1.85;
+  color: #6b786e;
+  font-size: 12px;
+  line-height: 1.9;
 }
 
-/* =========================================
+/* ==========================================
    FINAL CTA
-========================================= */
+========================================== */
 
 .ddps-about-cta-section {
-  padding: 30px 0 90px;
+  padding: 85px 0;
   background: #ffffff;
 }
 
 .ddps-about-cta {
   position: relative;
-
-  padding: 55px 60px;
-
+  min-height: 330px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-
+  padding: 55px 65px;
   border-radius: 15px;
-
-  background:
-    radial-gradient(
-      circle at 90% 10%,
-      rgba(168, 217, 139, .25),
-      transparent 35%
-    ),
-    #14281b;
+  background: linear-gradient(120deg, #174b2b, #287b45);
 }
 
 .ddps-about-cta-content {
@@ -631,26 +604,24 @@
 }
 
 .ddps-about-cta-content > span {
-  color: var(--about-light);
-  font-size: 11px;
-  font-weight: 850;
+  color: #d9e89c;
+  font-size: 10px;
+  font-weight: 800;
   letter-spacing: 2px;
 }
 
 .ddps-about-cta-content h2 {
-  margin: 14px 0;
-
+  margin: 15px 0;
   color: #ffffff;
-  font-size: clamp(30px, 4vw, 45px);
+  font-size: clamp(32px, 4vw, 45px);
   font-weight: 850;
   line-height: 1.2;
 }
 
-.ddps-about-cta-content > p {
-  max-width: 570px;
+.ddps-about-cta-content p {
+  max-width: 560px;
   margin: 0;
-
-  color: #d2ddd3;
+  color: #d9e5d9;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -658,27 +629,26 @@
 .ddps-about-cta-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
+  gap: 15px;
   margin-top: 28px;
 }
 
-.ddps-about-cta-primary {
+.ddps-about-cta-primary,
+.ddps-about-cta-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-
-  padding: 14px 20px;
-
+  padding: 14px 21px;
   border-radius: 5px;
-  background: var(--about-light);
-  color: #14281b;
+  font-size: 12px;
+  font-weight: 750;
+  transition: all 0.3s ease;
+}
 
-  font-size: 13px;
-  font-weight: 850;
-  text-decoration: none;
-
-  transition: .3s ease;
+.ddps-about-cta-primary {
+  background: #d9e89c;
+  color: #174b2b;
 }
 
 .ddps-about-cta-primary:hover {
@@ -687,103 +657,143 @@
 }
 
 .ddps-about-cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-
+  border: 1px solid rgba(255,255,255,.5);
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 750;
-  text-decoration: none;
-
-  transition: .3s ease;
 }
 
 .ddps-about-cta-secondary:hover {
-  color: var(--about-light);
-  gap: 15px;
+  background: #ffffff;
+  color: #174b2b;
 }
 
 .ddps-about-cta-decoration {
   position: absolute;
-  right: 75px;
+  right: 65px;
   top: 50%;
-
-  color: rgba(168, 217, 139, .12);
-
   transform: translateY(-50%);
+  color: rgba(255,255,255,.08);
+  pointer-events: none;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+/* ==========================================
+   LARGE TABLET
+========================================== */
 
 @media (max-width: 1050px) {
-  .ddps-about-page .section-pad {
-    padding: 70px 0;
-  }
-
   .ddps-about-intro-grid {
     gap: 40px;
   }
 
   .ddps-about-purpose-grid {
-    gap: 16px;
+    gap: 17px;
   }
 
   .ddps-about-purpose-card {
-    padding: 25px 20px;
+    padding: 28px 22px;
   }
 
   .ddps-about-values-grid,
   .ddps-about-highlights-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .ddps-about-commitment-inner {
+    flex-wrap: wrap;
+  }
+
+  .ddps-about-commitment-link {
+    margin-left: 100px;
+  }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/* ==========================================
+   TABLET
+========================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 800px) {
   .ddps-about-page .section-pad {
-    padding: 55px 0;
+    padding-top: 65px;
+    padding-bottom: 65px;
   }
 
   .ddps-about-intro-grid {
     grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .ddps-about-visual {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .ddps-about-image-frame,
+  .ddps-about-image-placeholder {
+    min-height: 360px;
+  }
+
+  .ddps-about-purpose-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ddps-about-purpose-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ddps-about-values-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ddps-about-cta {
+    padding: 45px 35px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .ddps-about-page .container {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .ddps-about-page .section-pad {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  /* Intro */
+
+  .ddps-about-intro-grid {
     gap: 35px;
   }
 
   .ddps-about-intro-content > p {
     font-size: 13px;
+    line-height: 1.85;
   }
 
   .ddps-about-intro-actions {
-    gap: 18px;
-  }
-
-  .ddps-about-primary-btn {
-    padding: 13px 16px;
-    font-size: 12px;
-  }
-
-  .ddps-about-text-link {
-    font-size: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
   }
 
   .ddps-about-visual {
-    min-height: 320px;
+    padding: 10px 10px 30px 15px;
   }
 
-  .ddps-about-image-frame {
-    height: 280px;
+  .ddps-about-image-frame,
+  .ddps-about-image-placeholder {
+    min-height: 290px;
   }
 
   .ddps-about-floating-card {
     left: 0;
-    bottom: 0;
-    padding: 12px 14px;
+    padding: 12px 15px;
   }
 
   .ddps-about-floating-icon {
@@ -791,28 +801,25 @@
     height: 40px;
   }
 
+  /* Commitment */
+
   .ddps-about-commitment {
-    padding: 30px 0;
+    padding: 35px 0;
   }
 
   .ddps-about-commitment-inner {
     align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 15px;
+    flex-direction: column;
+    gap: 17px;
   }
 
   .ddps-about-commitment-icon {
-    width: 52px;
-    height: 52px;
-  }
-
-  .ddps-about-commitment-content {
-    flex: 1;
-    min-width: 0;
+    width: 55px;
+    height: 55px;
   }
 
   .ddps-about-commitment-content h2 {
-    font-size: 20px;
+    font-size: 25px;
   }
 
   .ddps-about-commitment-content p {
@@ -820,49 +827,72 @@
   }
 
   .ddps-about-commitment-link {
-    margin-left: 67px;
-    font-size: 12px;
+    margin-left: 0;
   }
+
+  /* Purpose */
 
   .ddps-about-purpose-grid {
     grid-template-columns: 1fr;
-    gap: 17px;
+    gap: 16px;
     margin-top: 30px;
   }
 
-  .ddps-about-purpose-card {
-    min-height: 270px;
+  .ddps-about-purpose-card:last-child {
+    grid-column: auto;
   }
 
+  .ddps-about-purpose-card {
+    padding: 26px 23px;
+  }
+
+  .ddps-about-purpose-card h3 {
+    font-size: 23px;
+  }
+
+  /* Values */
+
   .ddps-about-values-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 15px;
     margin-bottom: 30px;
   }
 
-  .ddps-about-values-grid,
-  .ddps-about-highlights-grid {
+  .ddps-about-values-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 13px;
+    gap: 12px;
   }
 
   .ddps-about-value-card {
-    padding: 18px 15px;
+    padding: 19px 15px 22px;
+  }
+
+  .ddps-about-value-top {
+    margin-bottom: 20px;
+  }
+
+  .ddps-about-value-icon {
+    width: 40px;
+    height: 40px;
   }
 
   .ddps-about-value-card h3 {
-    margin-top: 18px;
     font-size: 16px;
   }
 
   .ddps-about-value-card p {
-    min-height: 120px;
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* Highlights */
+
+  .ddps-about-highlights-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
   }
 
   .ddps-about-highlight-card {
-    padding: 20px 15px;
+    padding: 23px 16px;
   }
 
   .ddps-about-highlight-card h3 {
@@ -870,23 +900,37 @@
   }
 
   .ddps-about-highlight-card p {
-    font-size: 12px;
+    font-size: 11px;
   }
 
+  /* CTA */
+
   .ddps-about-cta-section {
-    padding: 15px 0 55px;
+    padding: 50px 0;
   }
 
   .ddps-about-cta {
-    padding: 38px 25px;
+    min-height: auto;
+    padding: 38px 23px;
+    border-radius: 12px;
   }
 
   .ddps-about-cta-content h2 {
-    font-size: 30px;
+    font-size: 31px;
   }
 
-  .ddps-about-cta-content > p {
-    font-size: 13px;
+  .ddps-about-cta-content p {
+    font-size: 12px;
+  }
+
+  .ddps-about-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ddps-about-cta-primary,
+  .ddps-about-cta-secondary {
+    width: 100%;
   }
 
   .ddps-about-cta-decoration {
@@ -899,17 +943,11 @@
     width: 65px;
     height: 65px;
   }
-
-  .ddps-about-cta-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 17px;
-  }
 }
 
-/* =========================================
+/* ==========================================
    SMALL MOBILE
-========================================= */
+========================================== */
 
 @media (max-width: 380px) {
   .ddps-about-values-grid,
@@ -917,29 +955,33 @@
     grid-template-columns: 1fr;
   }
 
-  .ddps-about-value-card p {
-    min-height: auto;
+  .ddps-about-heading h2 {
+    font-size: 28px;
   }
 
-  .ddps-about-image-frame {
-    height: 245px;
+  .ddps-about-cta-content h2 {
+    font-size: 27px;
   }
 
-  .ddps-about-intro-actions {
-    align-items: flex-start;
-    flex-direction: column;
+  .ddps-about-commitment-content h2 {
+    font-size: 23px;
+  }
+
+  .ddps-about-primary-btn {
+    width: 100%;
   }
 }
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .ddps-about-page *,
   .ddps-about-page *::before,
   .ddps-about-page *::after {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

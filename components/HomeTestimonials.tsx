@@ -103,16 +103,7 @@ export default function HomeTestimonials() {
           ))}
         </div>
 
-        <div className="home-testimonials-footer">
-          <p>
-            Every student's journey is a story worth celebrating.
-          </p>
-
-          <Link href="/testimonials" className="home-testimonials-button">
-            View All Testimonials
-            <ArrowUpRight size={18} />
-          </Link>
-        </div>
+      
       </div>
 
       {activeVideo && (
