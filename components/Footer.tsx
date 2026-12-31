@@ -29,10 +29,10 @@ const exploreLinks = [
 
 const usefulLinks = [
   { label: "School Facilities", href: "/facilities" },
-  { label: "Co-curricular Activities", href: "/activities" },
+  // { label: "Co-curricular Activities", href: "/activities" },
   { label: "Photo Gallery", href: "/gallery" },
   { label: "Downloads", href: "/downloads" },
-  { label: "Mandatory Disclosure", href: "/mandatory-disclosure" },
+  // { label: "Mandatory Disclosure", href: "/mandatory-disclosure" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -69,7 +69,7 @@ export default function Footer() {
 
             <div className="ddps-footer-socials">
               <a
-                href="https://www.facebook.com/"
+                href="https://www.facebook.com/profile.php?id=61596962226754"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -78,7 +78,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/d.d.publicschool_pithuwala?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -86,14 +86,7 @@ export default function Footer() {
                 <Instagram size={19} />
               </a>
 
-              <a
-                href="https://www.youtube.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-              >
-                <Youtube size={19} />
-              </a>
+          
             </div>
           </div>
 
